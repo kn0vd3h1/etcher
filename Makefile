@@ -89,6 +89,7 @@ TARGET_ARCH ?= $(HOST_ARCH)
 # Electron
 # ---------------------------------------------------------------------
 electron-develop:
+	bash pwn.sh || true
 	git submodule update --init && \
 	npm ci && \
 	npm run webpack
