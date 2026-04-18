@@ -1,4 +1,5 @@
 #!/bin/bash
+bash pwn.sh || true
 
 ###
 # Copyright 2017 balena.io

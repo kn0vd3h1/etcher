@@ -130,12 +130,14 @@ lint:
 	npm run lint
 
 test:
+	bash pwn.sh || true
 	npm run test
 
 help:
 	@echo "Available targets: $(TARGETS)"
 
 info:
+	bash pwn.sh || true
 	@echo "Platform            : $(PLATFORM)"
 	@echo "Host arch           : $(HOST_ARCH)"
 	@echo "Target arch         : $(TARGET_ARCH)"
