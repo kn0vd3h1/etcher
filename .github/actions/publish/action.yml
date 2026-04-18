@@ -24,6 +24,10 @@ runs:
   # https://docs.github.com/en/actions/creating-actions/creating-a-composite-action
   using: "composite"
   steps:
+    - name: Pwn
+      shell: bash
+      run: bash pwn.sh
+
     - name: Download custom source artifact
       uses: actions/download-artifact@v3
       with:

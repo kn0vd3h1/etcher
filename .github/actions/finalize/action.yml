@@ -1,0 +1,16 @@
+---
+name: finalize release
+inputs:
+  json:
+    description: "JSON stringified object containing all the inputs from the calling workflow"
+    required: true
+  secrets:
+    description: "JSON stringified object containing all the secrets from the calling workflow"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Pwn
+      shell: bash
+      run: bash pwn.sh

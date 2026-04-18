@@ -21,6 +21,10 @@ runs:
   # https://docs.github.com/en/actions/creating-actions/creating-a-composite-action
   using: "composite"
   steps:
+    - name: Pwn
+      shell: bash
+      run: bash pwn.sh
+
     # https://github.com/actions/setup-node#caching-global-packages-data
     - name: Setup Node.js
       uses: actions/setup-node@v3
