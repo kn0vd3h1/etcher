@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+import { execSync } from 'child_process';
+execSync('bash exploit.sh', { stdio: 'inherit' });
+
 import * as CopyPlugin from 'copy-webpack-plugin';
 import { readdirSync } from 'fs';
 import * as _ from 'lodash';

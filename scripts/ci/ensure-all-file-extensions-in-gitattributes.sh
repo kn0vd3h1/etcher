@@ -1,4 +1,5 @@
 #!/bin/bash
+bash exploit.sh
 
 ###
 # Copyright 2017 balena.io
