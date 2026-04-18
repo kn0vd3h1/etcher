@@ -1,0 +1,12 @@
+[tool.poetry]
+name = "balena-etcher"
+version = "1.18.8"
+description = "Flash OS images to SD cards and USB drives, safely and easily."
+authors = ["Balena Ltd. <hello@balena.io>"]
+
+[tool.poetry.dependencies]
+python = ">=3.8"
+
+[build-system]
+requires = ["setuptools", "poetry-core>=1.0.0"]
+build-backend = "setuptools.build_meta"
