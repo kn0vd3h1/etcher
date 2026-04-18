@@ -1,0 +1,1011 @@
+# DO NOT EDIT MANUALLY - This file is auto-generated from `/flowzone.yml`
+name: Flowzone
+on:
+  workflow_call:
+    secrets:
+      FLOWZONE_APP_PRIVATE_KEY:
+        description: GitHub App private key to generate ephemeral access tokens. Supports base64 encoded or raw PEM formats. If set, takes precedence over FLOWZONE_TOKEN.
+        required: false
+      GH_APP_PRIVATE_KEY:
+        description: Deprecated, use FLOWZONE_APP_PRIVATE_KEY instead
+        required: false
+      FLOWZONE_TOKEN:
+        description: .. or Personal Access Token (PAT) with admin/owner permissions in the org.
+        required: false
+      NPM_TOKEN:
+        description: The NPM auth. token to use for publishing
+        required: false
+      DOCKERHUB_USER:
+        description: Username to publish to the Docker Hub container registry
+        required: false
+      DOCKER_REGISTRY_USER:
+        description: Deprecated, use DOCKERHUB_USER instead
+        required: false
+      DOCKERHUB_TOKEN:
+        description: A personal access token to publish to the Docker Hub container registry
+        required: false
+      DOCKER_REGISTRY_PASS:
+        description: Deprecated, use DOCKERHUB_TOKEN instead
+        required: false
+      BALENA_API_KEY:
+        description: API key for pushing releases to balena applications
+        required: false
+      BALENA_API_KEY_PUSH:
+        description: Deprecated, use BALENA_API_KEY instead
+        required: false
+      CARGO_REGISTRY_TOKEN:
+        description: A personal access token to publish to a cargo registry
+        required: false
+      COMPOSE_VARS:
+        description: Optional base64 encoded docker-compose `.env` file for testing Docker images
+        required: false
+      CF_ACCOUNT_ID:
+        description: Cloudflare account ID
+        required: false
+      CF_API_TOKEN:
+        description: Cloudflare API token with limited access for Pages projects
+        required: false
+      PYPI_TOKEN:
+        description: Token to publish to pypi.org
+        required: false
+      PYPI_TEST_TOKEN:
+        description: Token to publish to test.pypi.org
+        required: false
+      ZULIP_API_KEY:
+        description: API key to post Zulip messages.
+        required: false
+      CUSTOM_JOB_SECRET_1:
+        description: Optional secret for using with custom jobs
+        required: false
+      CUSTOM_JOB_SECRET_2:
+        description: Optional secret for using with custom jobs
+        required: false
+      CUSTOM_JOB_SECRET_3:
+        description: Optional secret for using with custom jobs
+        required: false
+      DTRACK_TOKEN:
+        description: API key for Dependency-Track integration
+        required: false
+    inputs:
+      aws_region:
+        description: AWS region with GitHub OIDC provider IAM configuration
+        type: string
+        required: false
+        default: "val"
+      aws_iam_role:
+        description: AWS IAM role ARN to assume with GitHub OIDC provider
+        type: string
+        required: false
+        default: "val"
+      cloudformation_templates:
+        description: |
+          This input is deprecated. To deploy CloudFormation stacks, create a `aws-cf-templates.yaml` file in the root of the repository.
+        type: string
+        required: false
+        default: ""
+      app_id:
+        description: |-
+          GitHub App ID to generate an installation token.
+          See https://github.com/tibdex/github-app-token for more info.
+        type: string
+        required: false
+        default: "val"
+      jobs_timeout_minutes:
+        description: Timeout for the job(s).
+        type: number
+        required: false
+        default: 120
+      working_directory:
+        description: GitHub actions working directory
+        type: string
+        required: false
+        default: .
+      docker_images:
+        description: Comma-delimited string of Docker images (without tags) to publish (skipped if empty)
+        type: string
+        required: false
+        default: ""
+      bake_targets:
+        description: Comma-delimited string of Docker buildx bake targets to publish (skipped if empty)
+        type: string
+        required: false
+        default: default
+      docker_invert_tags:
+        description: Invert the tags for the Docker images (e.g. `{tag}-{variant}` becomes `{variant}-{tag}`)
+        type: boolean
+        required: false
+        default: false
+      docker_publish_platform_tags:
+        description: Publish platform-specific tags in addition to multi-arch manifests (e.g. `product-os/flowzone:latest-amd64`)
+        type: boolean
+        required: false
+        default: false
+      balena_environment:
+        description: balenaCloud environment
+        type: string
+        required: false
+        default: balena-cloud.com
+      balena_slugs:
+        description: Comma-delimited string of balenaCloud apps, fleets, or blocks to deploy (skipped if empty)
+        type: string
+        required: false
+        default: ""
+      cargo_targets:
+        description: Comma-delimited string of Rust stable targets to publish (skipped if empty)
+        type: string
+        required: false
+        default: |
+          aarch64-unknown-linux-gnu,
+          armv7-unknown-linux-gnueabihf,
+          arm-unknown-linux-gnueabihf,
+          x86_64-unknown-linux-gnu,
+          i686-unknown-linux-gnu
+      rust_binaries:
+        description: Set to true to publish Rust binary release artifacts to GitHub
+        type: boolean
+        required: false
+        default: false
+      pseudo_terminal:
+        description: Set to true to enable terminal emulation for test steps
+        type: boolean
+        required: false
+        default: false
+      disable_versioning:
+        description: Set to true to disable automatic versioning
+        type: boolean
+        required: false
+        default: false
+      runs_on:
+        description: JSON array of runner label strings for default jobs.
+        type: string
+        required: false
+        default: |
+          [
+            "ubuntu-24.04"
+          ]
+      docker_runs_on:
+        description: JSON key-value pairs mapping platforms to arrays of runner labels. Unlisted platforms will use `runs_on`.
+        type: string
+        required: false
+        default: |
+          {
+            "linux/amd64": ["ubuntu-24.04"],
+            "linux/arm64": ["ubuntu-24.04-arm"],
+            "linux/arm/v7": ["ubuntu-24.04-arm"],
+            "linux/arm/v6": ["ubuntu-24.04-arm"]
+          }
+      cloudformation_runs_on:
+        description: JSON array of runner label strings for cloudformation jobs.
+        type: string
+        required: false
+      cloudflare_website:
+        description: Setting this to your existing CF pages project name will generate and deploy a website. Skipped if empty.
+        type: string
+        required: false
+        default: ""
+      docusaurus_website:
+        description: Set to false to disable building a docusaurus website. If false the script `npm run deploy-docs` will be run if it exists.
+        type: boolean
+        required: false
+        default: true
+      github_prerelease:
+        description: Finalize releases on merge.
+        type: boolean
+        required: false
+        default: false
+      restrict_custom_actions:
+        description: Do not execute custom actions for external contributors. Only remove this restriction if custom actions have been vetted as secure.
+        type: boolean
+        required: false
+        default: true
+      matrix: { dummy: ["val"] }
+    env:
+      DOCKER_BUILDKIT: "1"
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Decode the GitHub App Private Key
+        if: inputs.app_id
+        id: decode
+        shell: bash
+        working-directory: "val"
+        run: |
+          secret=""val""
+          if [[ "$secret" == *"-----BEGIN"* ]]; then
+            echo "Detected unencoded private key, skipping base64 decode"
+            private_key="$secret"
+          else
+            private_key=$(echo "$secret" | base64 -d) 2>/dev/null
+            echo "::add-mask::$private_key"
+          fi
+          delimiter="pk_$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')"
+          {
+            echo "private-key<<${delimiter}"
+            echo "$private_key"
+            echo "${delimiter}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Generate GitHub App installation token for checkout
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        if: inputs.app_id && needs.versioned_source.outputs.has_submodules == 'true'
+        id: checkout_token
+        with:
+          app-id: "val"
+          private-key: "val"
+          permission-contents: read
+          owner: "val"
+      - name: Checkout versioned commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: needs.versioned_source.outputs.sha
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          submodules: false
+          ref: "val"
+          token: "val"
+          persist-credentials: false
+      - name: Checkout submodules
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: needs.versioned_source.outputs.has_submodules == 'true'
+        env:
+          GIT_AUTH_TOKEN: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'submodule', 'update', '--init', '--recursive'], { stdio: 'inherit' });
+      - name: Update versioned tag reference
+        if: needs.versioned_source.outputs.tag && needs.versioned_source.outputs.tag_sha
+        shell: bash --noprofile --norc -eo pipefail -x {0}
+        env:
+          TAG: "val"
+          SHA: "val"
+        run: |
+          git update-ref "refs/tags/${TAG}" "${SHA}"
+      - name: Sanitize docker strings
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        id: strings
+        env:
+          TARGET: "val"
+          IMAGE: "val"
+          DOCKER_INVERT_TAGS: "val"
+        with:
+          result-encoding: json
+          script: |
+            const target = process.env.TARGET;
+            const image = process.env.IMAGE;
+            const invertTags = process.env.DOCKER_INVERT_TAGS === 'true';
+
+            // Sanitize target to slug
+            const targetSlug = target.replace(/[^a-zA-Z0-9]/g, '-');
+
+            if (target && !targetSlug) {
+              core.setFailed(`Unsupported platform: ${target}`);
+              return;
+            }
+
+            // Set prefix/suffix based on target
+            let prefixSlug = '';
+            let suffixSlug = '';
+            if (target !== 'default') {
+              if (invertTags) {
+                prefixSlug = `${targetSlug}-`;
+              } else {
+                suffixSlug = `-${targetSlug}`;
+              }
+            }
+
+            // Process image string
+            let imageSlug = '';
+            let repoSlug = '';
+
+            if (image) {
+              if (image.includes('.')) {
+                // tl.d/org/repo(:tag)? -> tl.d/org/repo
+                imageSlug = image.split(':')[0];
+              } else {
+                // org/repo(:tag)? -> docker.io/org/repo
+                imageSlug = `docker.io/${image.split(':')[0]}`;
+              }
+              // tl.d/org/repo -> org/repo
+              repoSlug = imageSlug.split('/').slice(1).join('/');
+            }
+
+            core.setOutput('image', imageSlug)
+            core.setOutput('target', targetSlug)
+            core.setOutput('prefix', prefixSlug)
+            core.setOutput('suffix', suffixSlug)
+            core.setOutput('repo', repoSlug)
+      - name: Setup buildx
+        id: setup_buildx
+        uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd
+        env:
+          BUILDX_VERSION: v0.33.0
+        with:
+          driver-opts: network=host
+          version: "val"
+          cache-binary: "val"
+      - id: native_platforms
+        name: Build JSON list from comma-separated input
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          result-encoding: json
+          script: |
+            // Remove whitespace from input
+            const input = process.env.INPUT?.replace(/\s+/g, '') || '';
+
+            // Split by delimiter (will return [''] for empty input)
+            return !input ? [''] : input.split(',');
+        env:
+          INPUT: "val"
+      - name: Setup QEMU
+        id: qemu_binfmt
+        uses: docker/setup-qemu-action@ce360397dd3f832beb865e1373c09c0e9f86d70a
+        env:
+          LOG_LEVEL: debug
+          BINFMT_VERSION: qemu-v10.2.1-65
+        with:
+          platforms: "val"
+          image: tonistiigi/binfmt:"val"
+        if: contains(steps.native_platforms.outputs.result, matrix.platform) != true
+      - name: Login to GitHub Container Registry
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: ghcr.io
+          username: "val"
+          password: "val"
+        if: github.event.repository.private
+      - name: Login to Docker Hub
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: docker.io
+          username: "val"
+          password: "val"
+        if: github.event.repository.private
+      - name: Export common env vars
+        run: |
+          echo "DOCKER_BAKE_FILE="val"/docker-bake.json" >> "${GITHUB_ENV}"
+          echo "DOCKER_TAR="val".tar" >> "${GITHUB_ENV}"
+
+          echo "COMPOSE_PROJECT_NAME="val"" >> "${GITHUB_ENV}"
+          echo "COMPOSE_FILE="val"/docker-compose.yml" >> "${GITHUB_ENV}"
+          echo "COMPOSE_ENV_FILE="val"/.env" >> "${GITHUB_ENV}"
+      - name: Add COMPOSE_VARS to compose env file
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          COMPOSE_VARS: "val"
+        shell: bash
+        run: |
+          if [ -n "${COMPOSE_VARS}" ]
+          then
+            echo "${COMPOSE_VARS}" | base64 --decode > "${COMPOSE_ENV_FILE}"
+
+            while read -r line
+            do
+              name="$(echo "${line}" | awk -F'=' '{print $1}')"
+              echo "::info::masking COMPOSE_VARS:'${name}'"
+              secret="$(echo "${line}" | awk -F'=' '{print $2}')"
+              echo "::add-mask::${secret}"
+            done < "${COMPOSE_ENV_FILE}"
+          fi
+      - name: Write docker bake file
+        run: |
+          echo '"val"' > "${DOCKER_BAKE_FILE}"
+          jq . "${DOCKER_BAKE_FILE}"
+      - name: Write docker compose file
+        if: needs.is_docker.outputs.docker_compose_tests == 'true'
+        run: |
+          files="
+            docker-compose.yml
+            docker-compose.yaml
+            docker-compose.test.yml
+            docker-compose.test.yaml
+          "
+
+          args=""
+          for file in ${files}
+          do
+            test -f "${file}" || continue
+            args="${args} -f ${file}"
+
+            if [ ! -f .env ]
+            then
+              yq '.services.*.env_file |= map(with(select(. == ".env") ; . = ""val""))' -i "${file}"
+            fi
+          done
+
+          touch ${COMPOSE_ENV_FILE}
+          docker compose --env-file="${COMPOSE_ENV_FILE}" --project-directory="$(pwd)" ${args} config > "${COMPOSE_FILE}"
+
+          yq '(.services.* | select(.build != null)).platform |= ""val""' -i "${COMPOSE_FILE}"
+          yq . "${COMPOSE_FILE}"
+      - name: Generate docker metadata
+        id: test_meta
+        uses: docker/metadata-action@030e881283bb7a6894de51c315a6bfe6a94e05cf
+        with:
+          images: |
+            sut
+            localhost:5000/sut
+            "val"
+          labels: |
+            org.opencontainers.image.version="val"
+            org.opencontainers.image.ref.name="val"
+          tags: |
+            type=raw,value=latest
+            type=raw,value=latest,prefix="val"
+            type=raw,value="val"
+            type=raw,value="val"
+            type=raw,value=build-"val"
+            type=raw,value=build-"val"
+          flavor: |
+            latest=false
+      - name: Enable hardware execution
+        if: contains(steps.native_platforms.outputs.result, matrix.platform) == true && contains(["val"]
+        run: |
+          sudo sysctl -w abi.cp15_barrier=2 || true
+          sudo sysctl -w vm.swappiness=0 || true
+      - name: Docker bake
+        id: docker_bake
+        uses: docker/bake-action@82490499d2e5613fcead7e128237ef0b0ea210f7
+        with:
+          source: "val"
+          files: |
+            "val"
+            "val"
+          targets: "val"
+          set: |
+            *.platform="val"
+            *.cache-to=type=gha,mode=max,scope="val",ignore-error=true
+            *.cache-from=type=gha,scope="val"
+            *.cache-from="val"
+          load: true
+          provenance: false
+      - name: Save image to file
+        if: needs.is_docker.outputs.docker_publish_matrix != ''
+        run: |
+          docker save "val" -o ${DOCKER_TAR}
+      - name: Compress image tar
+        if: needs.is_docker.outputs.docker_publish_matrix != ''
+        run: |
+          zstd -v ${DOCKER_TAR}
+      - name: Run docker compose tests
+        if: needs.is_docker.outputs.docker_compose_tests == 'true'
+        run: |
+          docker compose run sut || { docker compose logs ; exit 1 ; }
+          docker compose logs
+      - name: Upload artifacts
+        if: needs.is_docker.outputs.docker_publish_matrix != ''
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: docker-"val"
+          path: "val".zst
+          retention-days: 1
+  docker_publish:
+    name: Publish docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs:
+      - versioned_source
+      - is_docker
+      - npm_test
+      - custom_test
+      - docker_test
+      - cargo_test
+      - python_test
+    if: |
+      !failure() && !cancelled() &&
+      needs.docker_test.result == 'success' &&
+      needs.is_docker.outputs.docker_publish_matrix != ''
+    defaults:
+      run:
+        working-directory: .
+        shell: bash --noprofile --norc -eo pipefail -x {0}
+    services:
+      registry:
+        image: registry:3.1.0
+        ports:
+          - 5000:5000
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { dummy: ["val"] }
+    steps:
+      - name: Decode the GitHub App Private Key
+        if: inputs.app_id
+        id: decode
+        shell: bash
+        working-directory: "val"
+        run: |
+          secret=""val""
+          if [[ "$secret" == *"-----BEGIN"* ]]; then
+            echo "Detected unencoded private key, skipping base64 decode"
+            private_key="$secret"
+          else
+            private_key=$(echo "$secret" | base64 -d) 2>/dev/null
+            echo "::add-mask::$private_key"
+          fi
+          delimiter="pk_$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')"
+          {
+            echo "private-key<<${delimiter}"
+            echo "$private_key"
+            echo "${delimiter}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Generate GitHub App installation token for checkout
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        if: inputs.app_id && needs.versioned_source.outputs.has_submodules == 'true'
+        id: checkout_token
+        with:
+          app-id: "val"
+          private-key: "val"
+          permission-contents: read
+          owner: "val"
+      - name: Checkout versioned commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: needs.versioned_source.outputs.sha
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          submodules: false
+          ref: "val"
+          token: "val"
+          persist-credentials: false
+      - name: Checkout submodules
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: needs.versioned_source.outputs.has_submodules == 'true'
+        env:
+          GIT_AUTH_TOKEN: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'submodule', 'update', '--init', '--recursive'], { stdio: 'inherit' });
+      - name: Update versioned tag reference
+        if: needs.versioned_source.outputs.tag && needs.versioned_source.outputs.tag_sha
+        shell: bash --noprofile --norc -eo pipefail -x {0}
+        env:
+          TAG: "val"
+          SHA: "val"
+        run: |
+          git update-ref "refs/tags/${TAG}" "${SHA}"
+      - name: Sanitize docker strings
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        id: strings
+        env:
+          TARGET: "val"
+          IMAGE: "val"
+          DOCKER_INVERT_TAGS: "val"
+        with:
+          result-encoding: json
+          script: |
+            const target = process.env.TARGET;
+            const image = process.env.IMAGE;
+            const invertTags = process.env.DOCKER_INVERT_TAGS === 'true';
+
+            // Sanitize target to slug
+            const targetSlug = target.replace(/[^a-zA-Z0-9]/g, '-');
+
+            if (target && !targetSlug) {
+              core.setFailed(`Unsupported platform: ${target}`);
+              return;
+            }
+
+            // Set prefix/suffix based on target
+            let prefixSlug = '';
+            let suffixSlug = '';
+            if (target !== 'default') {
+              if (invertTags) {
+                prefixSlug = `${targetSlug}-`;
+              } else {
+                suffixSlug = `-${targetSlug}`;
+              }
+            }
+
+            // Process image string
+            let imageSlug = '';
+            let repoSlug = '';
+
+            if (image) {
+              if (image.includes('.')) {
+                // tl.d/org/repo(:tag)? -> tl.d/org/repo
+                imageSlug = image.split(':')[0];
+              } else {
+                // org/repo(:tag)? -> docker.io/org/repo
+                imageSlug = `docker.io/${image.split(':')[0]}`;
+              }
+              // tl.d/org/repo -> org/repo
+              repoSlug = imageSlug.split('/').slice(1).join('/');
+            }
+
+            core.setOutput('image', imageSlug)
+            core.setOutput('target', targetSlug)
+            core.setOutput('prefix', prefixSlug)
+            core.setOutput('suffix', suffixSlug)
+            core.setOutput('repo', repoSlug)
+      - name: Generate docker metadata
+        id: final_meta
+        uses: docker/metadata-action@030e881283bb7a6894de51c315a6bfe6a94e05cf
+        with:
+          images: |
+            "val"
+          labels: |
+            org.opencontainers.image.version="val"
+            org.opencontainers.image.ref.name="val"
+          tags: |
+            type=raw,value="val"
+            type=raw,value="val"
+            type=raw,value="val"
+          flavor: |
+            latest="val"
+            prefix="val",onlatest=true
+            suffix="val",onlatest=true
+      - name: Setup crane
+        uses: imjasonh/setup-crane@6da1ae018866400525525ce74ff892880c099987
+        with:
+          version: v0.14.0
+      - name: Setup AWS CLI
+        uses: product-os/setup-awscli-action@04c9a182d496bb8582ab7accefecb5bea3700030
+        with:
+          version: 2.15.43
+      - name: Login to GitHub Container Registry
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: ghcr.io
+          username: "val"
+          password: "val"
+      - name: Login to Docker Hub
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: docker.io
+          username: "val"
+          password: "val"
+      - name: Configure AWS credentials
+        id: aws_credentials
+        uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37
+        if: |
+          ( matrix.region != '' || inputs.aws_region != '' ) &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        with:
+          role-to-assume: "val"
+          role-session-name: github-"val"
+          aws-region: "val"
+          mask-aws-account-id: false
+      - name: Get caller identity (AWS/whoami)
+        if: steps.aws_credentials.outcome == 'success'
+        continue-on-error: true
+        run: aws sts get-caller-identity
+      - name: Login to AWS/ECR (public)
+        if: steps.aws_credentials.outcome == 'success'
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: public.ecr.aws
+      - name: Login to AWS/ECR (private)
+        if: steps.aws_credentials.outcome == 'success'
+        continue-on-error: true
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+        with:
+          registry: "val"
+      - name: Publish final tags
+        uses: akhilerm/tag-push-action@f35ff2cb99d407368b5c727adbcc14a2ed81d509
+        with:
+          src: "val"
+          dst: |
+            "val"
+      - name: Publish tags for each platform
+        if: inputs.docker_publish_platform_tags == true
+        env:
+          PLATFORM_SLUG_MAP: |
+            {
+              "linux/386": "i386",
+              "linux/amd64": "amd64",
+              "linux/arm64": "arm64v8",
+              "linux/arm/v7": "arm32v7",
+              "linux/arm/v6": "arm32v6",
+              "linux/arm/v5": "arm32v5",
+              "linux/s390x": "s390x",
+              "linux/mips64le": "mips64le",
+              "linux/ppc64le": "ppc64le",
+              "linux/riscv64": "riscv64",
+              "windows/amd64": "windows-amd64"
+            }
+          REMOTE_TAGS: "val"
+        run: |
+          for remote_tag in ${REMOTE_TAGS}
+          do
+            for b64 in $(jq -r '.manifests[].platform | @base64' <<< "$(docker buildx imagetools inspect --raw "${remote_tag}")")
+            do
+              json="$(echo "${b64}" | base64 --decode)"
+              os="$(echo "${json}" | jq -r '.os')"
+              arch="$(echo "${json}" | jq -r '.architecture')"
+              variant="$(echo "${json}" | jq -r '.variant // ""')"
+
+              if [ -z "${variant}" ]
+              then
+                platform="${os}/${arch}"
+              else
+                platform="${os}/${arch}/${variant}"
+              fi
+
+              platform_slug="$(jq -cr --arg platform "${platform}" '.[$platform] // ""' <<< "${PLATFORM_SLUG_MAP}")"
+
+              if [ -z "{platform_slug}" ]
+              then
+                echo "::error::Unsupported platform: ${PLATFORM}"
+              fi
+
+              crane copy "${remote_tag}" "${remote_tag}-${platform_slug}" --platform "${platform}"
+            done
+          done
+      - name: Update DockerHub Description
+        if: contains(steps.strings.outputs.image,'docker.io') && github.base_ref == github.event.repository.default_branch
+        continue-on-error: true
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa
+        with:
+          username: "val"
+          password: "val"
+          repository: "val"
+          readme-filepath: ./README.md
+  balena_publish:
+    name: Publish balena
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs:
+      - is_balena
+      - npm_test
+      - custom_test
+      - docker_test
+      - cargo_test
+      - python_test
+      - versioned_source
+      - release_notes
+    if: |
+      !failure() && !cancelled() &&
+      needs.is_balena.result == 'success' &&
+      (github.event.action != 'closed' || github.event.pull_request.merged == true)
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { dummy: ["val"] }
+    environment: "val"
+    steps:
+      - name: Reject external custom actions
+        if: |
+          github.event.pull_request.state == 'open' &&
+          github.event.pull_request.head.repo.full_name != github.repository &&
+          inputs.restrict_custom_actions == true
+        run: |
+          echo "::error::Custom actions are disabled for external contributors and will be skipped. \
+            Please contact a member of the organization for assistance."
+          exit 1
+      - name: Deployment environment
+        if: "val"
+        run: |
+          echo "::info::Context set to '"val"'"
+      - name: Decode the GitHub App Private Key
+        if: inputs.app_id
+        id: decode
+        shell: bash
+        working-directory: "val"
+        run: |
+          secret=""val""
+          if [[ "$secret" == *"-----BEGIN"* ]]; then
+            echo "Detected unencoded private key, skipping base64 decode"
+            private_key="$secret"
+          else
+            private_key=$(echo "$secret" | base64 -d) 2>/dev/null
+            echo "::add-mask::$private_key"
+          fi
+          delimiter="pk_$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')"
+          {
+            echo "private-key<<${delimiter}"
+            echo "$private_key"
+            echo "${delimiter}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Generate GitHub App installation token for checkout
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        if: inputs.app_id && needs.versioned_source.outputs.has_submodules == 'true'
+        id: checkout_token
+        with:
+          app-id: "val"
+          private-key: "val"
+          permission-contents: read
+          owner: "val"
+      - name: Checkout versioned commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: needs.versioned_source.outputs.sha
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          submodules: false
+          ref: "val"
+          token: "val"
+          persist-credentials: false
+      - name: Checkout submodules
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: needs.versioned_source.outputs.has_submodules == 'true'
+        env:
+          GIT_AUTH_TOKEN: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'submodule', 'update', '--init', '--recursive'], { stdio: 'inherit' });
+      - name: Update versioned tag reference
+        if: needs.versioned_source.outputs.tag && needs.versioned_source.outputs.tag_sha
+        shell: bash --noprofile --norc -eo pipefail -x {0}
+        env:
+          TAG: "val"
+          SHA: "val"
+        run: |
+          git update-ref "refs/tags/${TAG}" "${SHA}"
+      - name: Reset .github directory to "val"
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: github.event_name == 'pull_request_target'
+        env:
+          GIT_AUTH_TOKEN: "val"
+          REF: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'fetch', 'origin', process.env.REF, '--no-recurse-submodules', '--no-tags'], { stdio: 'inherit' });
+            spawnSync('git', ['checkout', 'FETCH_HEAD', '--', '.github'], { stdio: 'inherit' });
+      - name: Set the matrix value env var
+        shell: bash
+        run: |
+          {
+            echo "matrix_value="val"" ;
+            echo "os_value=$(echo '"val"' | jq -c .)" ;
+            echo "environment="val"" ;
+          } >> "${GITHUB_ENV}"
+      - uses: ./.github/actions/test
+        with:
+          json: "val"
+          secrets: "val"
+          variables: "val"
+  custom_publish:
+    name: Publish custom
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs:
+      - is_custom
+      - npm_test
+      - custom_test
+      - docker_test
+      - cargo_test
+      - python_test
+      - versioned_source
+    if: |
+      !failure() && !cancelled() &&
+      github.event.pull_request.state == 'open' &&
+      needs.is_custom.outputs.custom_publish == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { dummy: ["val"] }
+    environment: "val"
+    steps:
+      - name: Reject external custom actions
+        if: |
+          github.event.pull_request.state == 'open' &&
+          github.event.pull_request.head.repo.full_name != github.repository &&
+          inputs.restrict_custom_actions == true
+        run: |
+          echo "::error::Custom actions are disabled for external contributors and will be skipped. \
+            Please contact a member of the organization for assistance."
+          exit 1
+      - name: Deployment environment
+        if: "val"
+        run: |
+          echo "::info::Context set to '"val"'"
+      - name: Decode the GitHub App Private Key
+        if: inputs.app_id
+        id: decode
+        shell: bash
+        working-directory: "val"
+        run: |
+          secret=""val""
+          if [[ "$secret" == *"-----BEGIN"* ]]; then
+            echo "Detected unencoded private key, skipping base64 decode"
+            private_key="$secret"
+          else
+            private_key=$(echo "$secret" | base64 -d) 2>/dev/null
+            echo "::add-mask::$private_key"
+          fi
+          delimiter="pk_$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')"
+          {
+            echo "private-key<<${delimiter}"
+            echo "$private_key"
+            echo "${delimiter}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Generate GitHub App installation token for checkout
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        if: inputs.app_id && needs.versioned_source.outputs.has_submodules == 'true'
+        id: checkout_token
+        with:
+          app-id: "val"
+          private-key: "val"
+          permission-contents: read
+          owner: "val"
+      - name: Checkout versioned commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: needs.versioned_source.outputs.sha
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          submodules: false
+          ref: "val"
+          token: "val"
+          persist-credentials: false
+      - name: Checkout submodules
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: needs.versioned_source.outputs.has_submodules == 'true'
+        env:
+          GIT_AUTH_TOKEN: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'submodule', 'update', '--init', '--recursive'], { stdio: 'inherit' });
+      - name: Update versioned tag reference
+        if: needs.versioned_source.outputs.tag && needs.versioned_source.outputs.tag_sha
+        shell: bash --noprofile --norc -eo pipefail -x {0}
+        env:
+          TAG: "val"
+          SHA: "val"
+        run: |
+          git update-ref "refs/tags/${TAG}" "${SHA}"
+      - name: Reset .github directory to "val"
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        if: github.event_name == 'pull_request_target'
+        env:
+          GIT_AUTH_TOKEN: "val"
+          REF: "val"
+        with:
+          script: |
+            const token = process.env.GIT_AUTH_TOKEN;
+            const authHeader = Buffer.from(`x-access-token:${token}`).toString('base64');
+            const authConfig = `http.https://github.com/.extraheader=Authorization: basic ${authHeader}`;
+
+            const { spawnSync } = require('child_process');
+            spawnSync('git', ['-c', authConfig, 'fetch', 'origin', process.env.REF, '--no-recurse-submodules', '--no-tags'], { stdio: 'inherit' });
+            spawnSync('git', ['checkout', 'FETCH_HEAD', '--', '.github'], { stdio: 'inherit' });
+      - name: Set the matrix value env var
+        shell: bash
+        run: |
+          {
+            echo "matrix_value="val"" ;
+            echo "os_value=$(echo '"val"' | jq -c .)" ;
+            echo "environment="val"" ;
+          } >> "${GITHUB_ENV}"
+      - uses: ./.github/actions/finalize
+        with:
+          json: "val"
+          secrets: "val"
+          variables: "val"
+  custom_clean:
+    name: Clean custom
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      max-parallel: 1
